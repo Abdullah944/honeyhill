@@ -1,0 +1,39 @@
+/* Honey Hill support site: shared look for index.html (support) and privacy.html. */
+:root {
+  --ink: oklch(0.28 0.05 60);
+  --soft: oklch(0.45 0.04 60);
+  --honey: oklch(0.84 0.15 85);
+  --bg: oklch(0.97 0.03 90);
+  --glass: rgba(255, 252, 240, 0.72);
+  --edge: rgba(90, 55, 20, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--ink); background: var(--bg);
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.hero {
+  background: url(hero.jpg) center/cover; padding: 32px 16px 48px; text-align: center;
+}
+.hero img { width: min(420px, 90%); height: auto; }
+main { max-width: 680px; margin: -32px auto 48px; padding: 0 16px; }
+.card {
+  background: var(--glass); border: 1px solid var(--edge); border-radius: 20px;
+  padding: 24px; margin-bottom: 16px;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(90, 55, 20, 0.08);
+}
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+p, li { color: var(--soft); }
+a { color: oklch(0.45 0.12 60); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0 24px; border-radius: 14px; background: var(--honey); color: var(--ink);
+  font-weight: 700; text-decoration: none; border: 1px solid var(--edge);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:active { transform: scale(0.97); }
+footer { text-align: center; font-size: 15px; color: var(--soft); padding-bottom: 32px; }
+@media (prefers-reduced-transparency: reduce) { .card { background: #fffaf0; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
